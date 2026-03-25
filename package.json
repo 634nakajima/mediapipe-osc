@@ -1,0 +1,35 @@
+{
+  "name": "mediapipe-osc",
+  "version": "0.1.0",
+  "description": "MediaPipe hand/face tracking with OSC output for plugdata/Pure Data",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite build && open node_modules/electron/dist/Electron.app --args \"$PWD/dist/main/index.js\"",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "build:mac": "electron-vite build && electron-builder --mac && bash scripts/sign-mac.sh 'release/mac-arm64/MediaPipe OSC.app' && bash scripts/create-dmg.sh && cd release/mac-arm64 && zip -ry '../MediaPipe OSC-0.1.0-arm64-mac.zip' 'MediaPipe OSC.app'",
+    "build:win": "electron-vite build && electron-builder --win"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "autoprefixer": "^10.4.21",
+    "electron": "^35.0.1",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^3.1.0",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.22",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

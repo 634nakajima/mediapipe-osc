@@ -1,0 +1,19 @@
+appId: com.mediapipe-osc.app
+productName: MediaPipe OSC
+directories:
+  output: release
+mac:
+  category: public.app-category.music
+  target:
+    - dir
+  identity: null
+  forceCodeSigning: false
+  extendInfo:
+    NSCameraUsageDescription: "This app needs camera access for hand and face tracking."
+win:
+  target:
+    - nsis
+files:
+  - dist/**/*
+  - package.json
+asar: true
